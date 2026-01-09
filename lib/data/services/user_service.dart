@@ -17,4 +17,19 @@ class UserService {
   Future<void> updateRole(String uid, String role) async {
     await _users.doc(uid).update({'role': role});
   }
+  Future<(AppUser, DateTime)> getUserWithCreatedAt(String uid) async {
+    final doc = await _users.doc(uid).get();
+    if (!doc.exists) {
+      throw Exception('User not found');
+    }
+
+    final data = doc.data()!;
+    final appUser = AppUser.fromMap(uid, data);
+    final createdAt = (data['createdAt'] as Timestamp).toDate();
+
+    return (appUser, createdAt);
+  }
 }
+
+
+

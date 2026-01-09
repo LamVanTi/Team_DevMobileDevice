@@ -1,3 +1,7 @@
+import 'package:btl_mobile/data/models/user_model.dart';
+import 'package:btl_mobile/data/services/user_service.dart';
+import 'package:btl_mobile/features/landlord/profile/user_profile_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../../../data/services/room_service.dart';
 import '../../../data/models/room_model.dart';
@@ -37,9 +41,34 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: () {},
           ),
           IconButton(
-            icon: const Icon(Icons.person_outline),
-            onPressed: () {},
+            icon: const Icon(Icons.person_outline), // profile người dùng
+            onPressed: () async {
+              final firebaseUser = FirebaseAuth.instance.currentUser;
+              if (firebaseUser == null) return;
+
+              final result = await UserService()
+                  .getUserWithCreatedAt(firebaseUser.uid);
+
+              final appUser = result.$1;
+              final createdAt = result.$2;
+
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => UserProfileScreen(
+                    firebaseUser: firebaseUser,
+                    appUser: appUser,
+                    createdAt: createdAt,
+                    onLogout: () async {
+                      await FirebaseAuth.instance.signOut();
+                      Navigator.popUntil(context, (r) => r.isFirst);
+                    },
+                  ),
+                ),
+              );
+            },
           ),
+
         ],
       ),
       body: Column(

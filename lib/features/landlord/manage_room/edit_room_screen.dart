@@ -19,7 +19,7 @@ class _EditRoomScreenState extends State<EditRoomScreen> {
   final RoomService _roomService = RoomService();
   final LocationService _locationService = LocationService();
 
-  //TEXT CONTROLLERS
+  // ================= TEXT CONTROLLERS =================
   late TextEditingController _titleController;
   late TextEditingController _priceController;
   late TextEditingController _areaController;
@@ -27,10 +27,10 @@ class _EditRoomScreenState extends State<EditRoomScreen> {
   late TextEditingController _descriptionController;
   late TextEditingController _coverImageController;
 
-  //IMAGE CONTROLLERS
+  // ================= IMAGE CONTROLLERS =================
   late List<TextEditingController> _imageControllers;
 
-  //LOCATION
+  // ================= LOCATION =================
   List<LocationModel> _provinces = [];
   List<LocationModel> _districts = [];
   List<LocationModel> _wards = [];
@@ -39,7 +39,7 @@ class _EditRoomScreenState extends State<EditRoomScreen> {
   LocationModel? _selectedDistrict;
   LocationModel? _selectedWard;
 
-  //OTHER
+  // ================= OTHER =================
   final List<String> _types = [
     'Phòng trọ',
     'Căn hộ',
@@ -62,7 +62,7 @@ class _EditRoomScreenState extends State<EditRoomScreen> {
 
   bool _isLoading = false;
 
-  //INIT
+  // ================= INIT =================
   @override
   void initState() {
     super.initState();
@@ -90,7 +90,7 @@ class _EditRoomScreenState extends State<EditRoomScreen> {
     _loadLocation();
   }
 
-  //LOAD LOCATION
+  // ================= LOAD LOCATION =================
   Future<void> _loadLocation() async {
     _provinces = await _locationService.getProvinces();
 
@@ -121,7 +121,7 @@ class _EditRoomScreenState extends State<EditRoomScreen> {
     if (mounted) setState(() {});
   }
 
-  //SUBMIT
+  // ================= SUBMIT =================
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -150,7 +150,7 @@ class _EditRoomScreenState extends State<EditRoomScreen> {
         'city': _selectedProvince!.name,
         'district': _selectedDistrict!.name,
 
-        //API
+        // chuẩn API
         'province': _selectedProvince!.toMap(),
         'districtData': _selectedDistrict!.toMap(),
         'ward': _selectedWard!.toMap(),
@@ -172,7 +172,7 @@ class _EditRoomScreenState extends State<EditRoomScreen> {
     }
   }
 
-  // UI
+  // ================= UI =================
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -258,7 +258,7 @@ class _EditRoomScreenState extends State<EditRoomScreen> {
     );
   }
 
-  //IMAGE SECTION
+  // ================= IMAGE SECTION =================
   Widget _imageSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -304,7 +304,7 @@ class _EditRoomScreenState extends State<EditRoomScreen> {
     );
   }
 
-  // AMENITIES
+  // ================= AMENITIES =================
   Widget _amenitySection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -332,7 +332,7 @@ class _EditRoomScreenState extends State<EditRoomScreen> {
     );
   }
 
-  // HELPERS
+  // ================= HELPERS =================
   Widget _text(TextEditingController c, String label,
       {bool required = false, int maxLines = 1}) {
     return TextFormField(

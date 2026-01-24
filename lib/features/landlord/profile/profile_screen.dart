@@ -41,7 +41,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.dispose();
   }
 
-  //LOAD PROFILE
+  // ================= LOAD PROFILE =================
   Future<void> _loadProfile() async {
     if (user == null) return;
 
@@ -59,7 +59,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (mounted) setState(() => _loading = false);
   }
 
-  //PICK AVATAR
+  // ================= PICK AVATAR =================
   Future<void> _pickAvatar() async {
     final picked =
     await _picker.pickImage(source: ImageSource.gallery);
@@ -68,7 +68,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  //SAVE
+  // ================= SAVE =================
   Future<void> _saveProfile() async {
     if (user == null) return;
 
@@ -101,7 +101,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  //LOGOUT
+  // ================= LOGOUT =================
+  Future<void> _logout() async {
     await FirebaseAuth.instance.signOut();
     if (!mounted) return;
 
@@ -112,7 +113,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  //UI
+  // ================= UI =================
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -140,7 +141,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  //HEADER
+  // ================= HEADER =================
   Widget _header() {
     return Column(
       children: [
@@ -178,7 +179,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  //INFO CARD
+  // ================= INFO CARD =================
   Widget _infoCard() {
     return Card(
       shape: RoundedRectangleBorder(
@@ -203,7 +204,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  //ACTION
+  // ================= ACTION =================
   Widget _actionButtons() {
     return Column(
       children: [
@@ -246,7 +247,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  //COMPONENTS
+  // ================= COMPONENTS =================
   Widget _inputRow(
       IconData icon,
       String label,

@@ -16,7 +16,7 @@ class LandlordHomeScreen extends StatelessWidget {
     this.onGoToNotification,
   });
 
-  //STREAM COUNT
+  // ================= STREAM COUNT =================
   Stream<int> _countRooms(String uid) {
     return FirebaseFirestore.instance
         .collection('rooms')
@@ -76,7 +76,7 @@ class LandlordHomeScreen extends StatelessWidget {
             _header(user),
             const SizedBox(height: 20),
 
-            //PHÒNG
+            // ===== PHÒNG =====
             Row(
               children: [
                 Expanded(
@@ -107,7 +107,7 @@ class LandlordHomeScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            //CHAT + NOTI
+            // ===== CHAT + NOTI =====
             Row(
               children: [
                 Expanded(
@@ -138,7 +138,7 @@ class LandlordHomeScreen extends StatelessWidget {
 
             const SizedBox(height: 28),
 
-            //QUICK ACTION
+            // ================= QUICK ACTION =================
             const Text(
               'Thao tác nhanh',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -210,7 +210,7 @@ class LandlordHomeScreen extends StatelessWidget {
     );
   }
 
-  //HEADER
+  // ================= HEADER =================
   Widget _header(User user) {
     return FutureBuilder<DocumentSnapshot>(
       future: FirebaseFirestore.instance
@@ -257,7 +257,7 @@ class LandlordHomeScreen extends StatelessWidget {
   }
 }
 
-//STAT CARD
+// ================= STAT CARD =================
 class _StatCard extends StatelessWidget {
   final String title;
   final String value;
@@ -300,7 +300,7 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-//QUICK ACTION
+// ================= QUICK ACTION =================
 class _QuickActionCard extends StatelessWidget {
   final IconData icon;
   final String title;

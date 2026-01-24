@@ -19,16 +19,16 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
   final RoomService _roomService = RoomService();
   final LocationService _locationService = LocationService();
 
-  //CONTROLLERS
+  // ================= CONTROLLERS =================
   final _titleCtrl = TextEditingController();
   final _priceCtrl = TextEditingController();
   final _areaCtrl = TextEditingController();
-  final _addressCtrl = TextEditingController();
+  final _addressCtrl = TextEditingController(); // địa chỉ chi tiết
   final _descriptionCtrl = TextEditingController();
   final _coverImageCtrl = TextEditingController();
   final _detailImageCtrl = TextEditingController();
 
-  //LOCATION DATA (API)
+  // ================= LOCATION DATA (API) =================
   List<LocationModel> _provinces = [];
   List<LocationModel> _districts = [];
   List<LocationModel> _wards = [];
@@ -37,7 +37,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
   LocationModel? _selectedDistrict;
   LocationModel? _selectedWard;
 
-  //OTHER DATA
+  // ================= OTHER DATA =================
   final List<String> _roomTypes = [
     'Phòng trọ',
     'Căn hộ',
@@ -64,7 +64,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
   bool _loading = false;
   bool _loadingLocation = false;
 
-  //INIT
+  // ================= INIT =================
   @override
   void initState() {
     super.initState();
@@ -104,7 +104,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
     if (mounted) setState(() => _wards = wards);
   }
 
-  //ADD IMAGE
+  // ================= ADD IMAGE =================
   void _addDetailImage() {
     final url = _detailImageCtrl.text.trim();
     if (url.isEmpty) return;
@@ -115,7 +115,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
     });
   }
 
-  //SUBMIT
+  // ================= SUBMIT =================
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (_selectedProvince == null ||
@@ -140,11 +140,11 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
         area: int.parse(_areaCtrl.text),
         address: _addressCtrl.text.trim(),
 
-        //backward compatible
+        // ===== backward compatible =====
         city: _selectedProvince!.name,
         district: _selectedDistrict!.name,
 
-        //location
+        // ===== location chuẩn =====
         province: _selectedProvince!.toMap(),
         districtData: _selectedDistrict!.toMap(),
         ward: _selectedWard!.toMap(),
@@ -168,7 +168,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
     }
   }
 
-  //UI
+  // ================= UI =================
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -184,7 +184,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
               _number(_areaCtrl, 'Diện tích (m²)'),
               _field(_addressCtrl, 'Địa chỉ chi tiết'),
 
-              //PROVINCE
+              // ===== PROVINCE =====
               _dropdownLocation(
                 label: 'Tỉnh / Thành phố',
                 value: _selectedProvince,
@@ -192,7 +192,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                 onChanged: _onProvinceChanged,
               ),
 
-              //DISTRICT
+              // ===== DISTRICT =====
               _dropdownLocation(
                 label: 'Quận / Huyện',
                 value: _selectedDistrict,
@@ -200,7 +200,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                 onChanged: _onDistrictChanged,
               ),
 
-              //WARD
+              // ===== WARD =====
               _dropdownLocation(
                 label: 'Xã / Phường',
                 value: _selectedWard,
@@ -208,7 +208,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
                 onChanged: (v) => setState(() => _selectedWard = v),
               ),
 
-              //ROOM TYPE
+              // ===== ROOM TYPE =====
               _dropdownString(
                 'Loại phòng',
                 _roomType,
@@ -221,7 +221,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
 
               const SizedBox(height: 16),
 
-              //AMENITIES
+              // ===== AMENITIES =====
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
@@ -247,7 +247,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
 
               const SizedBox(height: 16),
 
-              //DETAIL IMAGES
+              // ===== DETAIL IMAGES =====
               Row(
                 children: [
                   Expanded(child: _field(_detailImageCtrl, 'URL ảnh chi tiết')),
@@ -288,7 +288,7 @@ class _AddRoomScreenState extends State<AddRoomScreen> {
     );
   }
 
-  //HELPERS
+  // ================= HELPERS =================
   Widget _field(TextEditingController c, String label,
       {bool required = false, int maxLines = 1}) {
     return TextFormField(

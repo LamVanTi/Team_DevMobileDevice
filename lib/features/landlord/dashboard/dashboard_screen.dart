@@ -1,123 +1,133 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../add_room/add_room_screen.dart';
+import '../home/landlord_home_screen.dart';
 import '../manage_room/my_rooms_screen.dart';
+import '../../shared/chat/conversation_list_screen.dart';
+import '../notification/notification_screen.dart';
 import '../profile/profile_screen.dart';
 
-class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key});
+class LandlordMainScreen extends StatefulWidget {
+  const LandlordMainScreen({super.key});
 
   @override
-  State<DashboardScreen> createState() => _DashboardScreenState();
+  State<LandlordMainScreen> createState() => _LandlordMainScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
-  final user = FirebaseAuth.instance.currentUser;
+class _LandlordMainScreenState extends State<LandlordMainScreen> {
+  int _currentIndex = 0;
+
+  late final List<Widget> _screens;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _screens = [
+      LandlordHomeScreen(
+        onGoToChat: () {
+          setState(() => _currentIndex = 2);
+        },
+      ),
+      const MyRoomsScreen(),
+      ConversationListScreen(),
+      const NotificationScreen(),
+      const ProfileScreen(),
+    ];
+  }
+
+  //BADGE STREAM
+  Stream<int> _unreadNotificationCount() {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return const Stream.empty();
+
+    return FirebaseFirestore.instance
+        .collection('notifications')
+        .where('receiverId', isEqualTo: uid)
+        .where('isRead', isEqualTo: false)
+        .snapshots()
+        .map((snap) => snap.docs.length);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Trang chủ chủ nhà'),
-        backgroundColor: Colors.orange,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: _logout,
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _screens,
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.orange,
+        unselectedItemColor: Colors.grey,
+        onTap: (index) {
+          setState(() => _currentIndex = index);
+        },
+        items: [
+          const BottomNavigationBarItem(
+            icon: Icon(Icons.dashboard),
+            label: 'Trang chủ',
+          ),
+          const BottomNavigationBarItem(
+            icon: Icon(Icons.home_work),
+            label: 'Phòng',
+          ),
+          const BottomNavigationBarItem(
+            icon: Icon(Icons.chat_bubble_outline),
+            label: 'Chat',
+          ),
+
+          //THÔNG BÁO + BADGE
+          BottomNavigationBarItem(
+            label: 'Thông báo',
+            icon: StreamBuilder<int>(
+              stream: _unreadNotificationCount(),
+              builder: (context, snapshot) {
+                final count = snapshot.data ?? 0;
+
+                return Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    const Icon(Icons.notifications_none),
+                    if (count > 0)
+                      Positioned(
+                        right: -6,
+                        top: -4,
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: const BoxDecoration(
+                            color: Colors.red,
+                            shape: BoxShape.circle,
+                          ),
+                          constraints: const BoxConstraints(
+                            minWidth: 16,
+                            minHeight: 16,
+                          ),
+                          child: Text(
+                            count > 9 ? '9+' : '$count',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ),
+
+          const BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            label: 'Tài khoản',
           ),
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // WELCOME
-            Text(
-              'Xin chào 👋',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              user?.email ?? '',
-              style: const TextStyle(color: Colors.grey),
-            ),
-
-            const SizedBox(height: 24),
-
-            // QUICK ACTIONS
-            _actionCard(
-              icon: Icons.add_home,
-              title: 'Đăng phòng mới',
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const AddRoomScreen(),
-                  ),
-                );
-              },
-            ),
-
-            _actionCard(
-              icon: Icons.home_work,
-              title: 'Phòng đã đăng',
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const MyRoomsScreen(),
-                  ),
-                );
-              },
-            ),
-
-            _actionCard(
-              icon: Icons.person,
-              title: 'Thông tin cá nhân',
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const ProfileScreen(),
-                  ),
-                );
-              },
-            ),
-          ],
-        ),
-      ),
     );
-  }
-
-  // ================= ACTION CARD =================
-  Widget _actionCard({
-    required IconData icon,
-    required String title,
-    required VoidCallback onTap,
-  }) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: ListTile(
-        leading: Icon(icon, color: Colors.orange),
-        title: Text(
-          title,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-        onTap: onTap,
-      ),
-    );
-  }
-
-  // ================= LOGOUT =================
-  void _logout() async {
-    await FirebaseAuth.instance.signOut();
-
-    if (!mounted) return;
-
-    Navigator.popUntil(context, (route) => route.isFirst);
   }
 }

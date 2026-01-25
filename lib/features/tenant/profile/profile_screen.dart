@@ -18,7 +18,7 @@ class ProfileScreen extends StatefulWidget {
     required this.onLogout,
   });
 
-  static const themeColor = Color(0xFFFF9800);
+  static const themeColor = Color(0xFFE8C60E);
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();

@@ -20,7 +20,7 @@ class NotificationScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Thông báo'),
-        backgroundColor: Colors.orange,
+        backgroundColor: Colors.yellow,
       ),
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance

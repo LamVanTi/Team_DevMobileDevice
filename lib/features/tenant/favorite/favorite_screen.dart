@@ -17,7 +17,7 @@ class FavoriteScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Phòng yêu thích'),
-        backgroundColor: Colors.orange,
+        backgroundColor: Colors.yellow,
       ),
       body: StreamBuilder<List<String>>(
         stream: _favoriteService.getFavoriteRoomIds(),

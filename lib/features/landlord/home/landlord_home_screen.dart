@@ -60,7 +60,7 @@ class LandlordHomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FA),
       appBar: AppBar(
-        backgroundColor: Colors.orange,
+        backgroundColor: Colors.yellow,
         elevation: 0,
         automaticallyImplyLeading: false,
         title: const Text(
@@ -223,7 +223,7 @@ class LandlordHomeScreen extends StatelessWidget {
         return Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.orange,
+            color: Colors.yellow,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
@@ -231,18 +231,18 @@ class LandlordHomeScreen extends StatelessWidget {
               const CircleAvatar(
                 radius: 28,
                 backgroundColor: Colors.white,
-                child: Icon(Icons.person, size: 30, color: Colors.orange),
+                child: Icon(Icons.person, size: 30, color: Colors.yellow),
               ),
               const SizedBox(width: 12),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text('Xin chào 👋',
-                      style: TextStyle(color: Colors.white70)),
+                      style: TextStyle(color: Colors.black)),
                   Text(
                     name,
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: Colors.black,
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
                     ),
@@ -331,7 +331,7 @@ class _QuickActionCard extends StatelessWidget {
               CircleAvatar(
                 radius: 22,
                 backgroundColor: Colors.orange.shade100,
-                child: Icon(icon, color: Colors.orange),
+                child: Icon(icon, color: Colors.yellow),
               ),
               const SizedBox(height: 10),
               Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),

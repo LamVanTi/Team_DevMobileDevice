@@ -26,7 +26,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool _loading = true;
   bool _saving = false;
 
-  static const Color themeColor = Colors.orange;
+  static const Color themeColor = Colors.yellow;
 
   @override
   void initState() {

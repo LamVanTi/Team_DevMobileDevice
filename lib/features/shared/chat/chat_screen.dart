@@ -221,7 +221,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
                 child: ListTile(
                   leading:
-                  const Icon(Icons.home, color: Colors.orange),
+                  const Icon(Icons.home, color: Colors.yellow),
                   title: Text(
                     room.title,
                     style: const TextStyle(
@@ -270,7 +270,7 @@ class _ChatScreenState extends State<ChatScreen> {
             margin: const EdgeInsets.symmetric(vertical: 4),
             constraints: const BoxConstraints(maxWidth: 280),
             decoration: BoxDecoration(
-              color: isMe ? Colors.orange : Colors.grey.shade200,
+              color: isMe ? Colors.yellow : Colors.grey.shade200,
               borderRadius: BorderRadius.circular(14),
             ),
             child: Text(
@@ -306,7 +306,7 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
             IconButton(
               icon:
-              const Icon(Icons.send, color: Colors.orange),
+              const Icon(Icons.send, color: Colors.yellow),
               onPressed: _sendMessage,
             ),
           ],

@@ -147,7 +147,7 @@ class ConversationListScreen extends StatelessWidget {
         return ListTile(
           leading: CircleAvatar(
             backgroundColor: Colors.orange.shade100,
-            child: const Icon(Icons.person, color: Colors.orange),
+            child: const Icon(Icons.person, color: Colors.yellow),
           ),
           title: Text(
             displayName.isNotEmpty ? displayName : 'Người dùng',

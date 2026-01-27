@@ -134,8 +134,10 @@ Chạy ứng dụng
 flutter run
 
 Hoặc cài đặt APK (only android devices)
-<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/97245ff4-9106-49ef-938b-186755a15228" />
 
+```
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/97245ff4-9106-49ef-938b-186755a15228" />
+```
 
 
 🧠 Hướng Dẫn Sử Dụng
